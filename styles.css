@@ -36,6 +36,7 @@ body {
 .card {
   position: relative;
   overflow: hidden;
+  overflow: clip;
   background: linear-gradient(
     180deg,
     #061136 0%,
@@ -53,9 +54,11 @@ body {
 }
 .watermark {
   position: absolute;
-  top: 120px;              /* alineado al lado del avatar */
-  right: -55px;            /* más a la derecha */
-  width: clamp(170px, 48vw, 250px);
+  top: 135px;              /* alineado al lado del avatar */
+  right: 0;
+  transform: translateX(18%); /* la empuja un poco hacia la derecha sin salirse */
+  width: clamp(120px, 30vw, 180px);
+  max-width: 45%;
   z-index: 1;              /* detrás del contenido */
   pointer-events: none;    /* no bloquea clics */
   opacity: 0.42;           /* un poco más claro/visible */
@@ -64,6 +67,7 @@ body {
 }
 .watermark img {
   width: 100%;
+  max-width: 100%;
   height: auto;
   display: block;
   filter: brightness(1.05) contrast(1.05) saturate(0.9);
@@ -485,17 +489,19 @@ body {
 }
 @media (max-width: 420px) {
   .watermark {
-    top: 95px;
-    right: -40px;
-    width: clamp(150px, 46vw, 210px);
+    top: 105px;
+    transform: translateX(15%);
+    width: 140px;
+    max-width: 46%;
     opacity: 0.36;
   }
 }
 @media (max-width: 360px) {
   .watermark {
-    top: 90px;
-    right: -34px;
-    width: 150px;
+    top: 100px;
+    transform: translateX(12%);
+    width: 125px;
+    max-width: 48%;
     opacity: 0.34;
   }
 }
