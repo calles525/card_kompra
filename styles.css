@@ -59,7 +59,7 @@ body {
   background-image: url('imagenes/marca.png');
   background-repeat: no-repeat;
   background-size: 240px auto;
-  background-position: center 140px;
+  background-position: calc(100% - 16px) 140px;
   opacity: 0.08;
   pointer-events: none;
   z-index: 0;
