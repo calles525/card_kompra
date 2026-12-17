@@ -57,10 +57,10 @@ body {
   position: absolute;
   inset: 0;
   background-image: url('imagenes/marca.png');
-  background-repeat: repeat; /* o 'no-repeat' si prefieres una sola imagen */
-  background-size: 240px auto; /* ajusta el tamaÃ±o segÃºn cÃ³mo se vea tu marca.png */
-  background-position: right bottom;
-  opacity: 0.08; /* sÃºbelo a 0.12 - 0.16 si quieres que se note un poco mÃ¡s */
+  background-repeat: no-repeat;
+  background-size: 240px auto;
+  background-position: center 140px;
+  opacity: 0.08;
   pointer-events: none;
   z-index: 0;
 }
