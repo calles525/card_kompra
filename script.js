@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   var shareBtn = document.getElementById('share-btn');
   var toast = document.getElementById('toast');
   var toastTimer;
@@ -10,77 +10,39 @@
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
   }
 
-  function copyLink() {
-    var url = window.location.href;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () {
-        showToast('Enlace copiado al portapapeles');
-      }).catch(function () { fallbackCopy(url); });
-    } else {
-      fallbackCopy(url);
-    }
-  }
-
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); showToast('Enlace copiado al portapapeles'); }
-    catch (e) { showToast('No se pudo copiar el enlace'); }
-    document.body.removeChild(ta);
-  }
-
-  function captureCard() {
-    var node = document.getElementById('share-card');
-    if (!node || typeof html2canvas === 'undefined') return Promise.resolve(null);
-    return html2canvas(node, {
-      backgroundColor: '#121F45',
-      scale: 2,
-      useCORS: true,
-      logging: false
-    }).then(function (canvas) {
-      return new Promise(function (resolve) {
-        canvas.toBlob(function (blob) { resolve(blob); }, 'image/png');
-      });
-    }).catch(function () {
-      return null;
+  function getShareImage() {
+    return fetch('imagenes/pagemiguel.jpeg').then(function (res) {
+      if (!res.ok) throw new Error('No se pudo cargar la imagen');
+      return res.blob();
+    }).then(function (blob) {
+      return new File([blob], 'pagemiguel.jpeg', { type: blob.type || 'image/jpeg' });
     });
   }
 
   if (shareBtn) {
     shareBtn.addEventListener('click', function () {
-      var data = {
-        title: 'Kompra+ | Tarjeta de Presentación',
-        text: 'Conoce Kompra+ - Compra hoy, paga en cuotas.',
-        url: window.location.href
-      };
-      showToast('Preparando tarjeta...');
-      captureCard().then(function (blob) {
-        var file = null;
-        if (blob) file = new File([blob], 'kompra-tarjeta.png', { type: 'image/png' });
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          data.files = [file];
-        }
-        if (navigator.share) {
+      showToast('Preparando imagen...');
+      getShareImage().then(function (file) {
+        var data = {
+          title: 'Kompra+ | Tarjeta de Presentación',
+          text: 'Conoce Kompra+ - Compra hoy, paga en cuotas.',
+          files: [file]
+        };
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
           return navigator.share(data).catch(function (err) {
-            if (err && err.name !== 'AbortError') copyLink();
+            if (err && err.name !== 'AbortError') showToast('No se pudo compartir la imagen');
           });
         }
-        if (file) {
-          var a = document.createElement('a');
-          a.href = URL.createObjectURL(file);
-          a.download = 'kompra-tarjeta.png';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(a.href);
-          showToast('Tarjeta descargada');
-          return;
-        }
-        copyLink();
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(file);
+        a.download = 'pagemiguel.jpeg';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+        showToast('Imagen descargada');
+      }).catch(function () {
+        showToast('No se pudo cargar la imagen');
       });
     });
   }
