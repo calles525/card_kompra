@@ -66,7 +66,7 @@ body {
 }
 
 /* Asegura que todo el contenido quede por encima de la marca de agua */
-.card > *:not(.card-watermark) {
+.card > *:not(.card-watermark):not(.share-btn) {
   position: relative;
   z-index: 1;
 }
@@ -374,8 +374,10 @@ body {
 .contact-item svg { color: var(--celeste); flex-shrink: 0; }
 .share-btn {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 14px;
+  right: 14px;
+  left: auto;
+  margin-left: auto;
   width: 44px;
   height: 44px;
   display: inline-flex;
@@ -388,7 +390,7 @@ body {
   color: var(--celeste);
   cursor: pointer;
   transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
-  z-index: 2;
+  z-index: 5;
 }
 .share-btn:hover, .share-btn:focus-visible {
   transform: translateY(-2px) scale(1.04);
