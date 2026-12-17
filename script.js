@@ -24,8 +24,8 @@
       showToast('Preparando imagen...');
       getShareImage().then(function (file) {
         var data = {
-          title: 'Kompra+ | Tarjeta de Presentación',
-          text: 'Conoce Kompra+ - Compra hoy, paga en cuotas.',
+          title: 'Kompra+ | Tarjeta de PresentaciÃ³n',
+          text: 'Conoce Kompra+ - Kompra hoy, paga después.',
           files: [file]
         };
         if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
